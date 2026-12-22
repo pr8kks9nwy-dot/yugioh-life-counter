@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="it">
 <head>
@@ -66,9 +67,10 @@ button:active{transform:scale(.95);filter:brightness(.85)}
 .random{width:min(90vw,320px);height:auto;min-height:260px;text-align:center;justify-content:center}
 .result{min-height:120px;display:grid;place-items:center;color:var(--orange);font-size:78px;font-weight:900;perspective:500px}
 .coin{width:88px;height:88px;border:5px double var(--orange);border-radius:50%;display:grid;place-items:center;color:var(--cream);font-size:28px;backface-visibility:hidden}
-.coin.rolling{animation:coinSpin 1.05s cubic-bezier(.2,.7,.25,1)}
+.coin.rolling{animation:coinSpin .5s cubic-bezier(.2,.7,.25,1)}
 .die{display:grid;place-items:center;width:100px;height:100px;border:3px solid var(--orange);border-radius:19px;background:linear-gradient(145deg,#48403a,#171513);color:var(--cream);font-size:76px;line-height:1;box-shadow:0 7px 20px #0007}
-.die.rolling{animation:diceRoll .8s cubic-bezier(.25,.7,.25,1)}
+.die.rolling{animation:diceRoll .4s cubic-bezier(.25,.7,.25,1)}
+
 @keyframes coinSpin{
 0%{transform:rotateY(0deg) rotateZ(-15deg) scale(.8)}
 25%{transform:rotateY(360deg) rotateZ(12deg) scale(1.12)}
@@ -99,7 +101,11 @@ button:active{transform:scale(.95);filter:brightness(.85)}
 .timer-keys button{border:1px solid #77695b;border-radius:8px;background:var(--panel);color:var(--cream);font-size:18px;font-weight:800}
 .timer-keys .special{color:var(--orange)}
 
-@media(orientation:portrait){.app{display:none}.rotate{display:flex}}
+@media(orientation:portrait){
+.app{display:none}
+.rotate{display:flex}
+}
+
 @media(max-height:420px) and (orientation:landscape){
 .app{padding:5px 12px}
 .player{height:88vh;gap:10px;padding:7px}
@@ -130,37 +136,67 @@ button:active{transform:scale(.95);filter:brightness(.85)}
 <div class="rotate">Ruota il dispositivo in orizzontale</div>
 
 <main class="app">
+
+<!-- TU: a sinistra -->
 <section class="player">
-<h1 class="player-name">AVVERSARIO</h1>
-<button class="lp" id="lp1">8000</button>
+<h1 class="player-name">TU</h1>
+<button class="lp" id="lp2">8000</button>
 </section>
 
 <section class="center">
 <div class="controls">
+
 <button class="iconbtn" id="reset" aria-label="Reset duello" title="Reset duello">
-<svg viewBox="0 0 24 24"><path d="M20 7v5h-5"/><path d="M19 12a7 7 0 1 1-2-5l3 5"/></svg>
+<svg viewBox="0 0 24 24">
+<path d="M20 7v5h-5"/>
+<path d="M19 12a7 7 0 1 1-2-5l3 5"/>
+</svg>
 </button>
+
 <button class="iconbtn" id="notesBtn" aria-label="Note" title="Note">
-<svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/><path d="M14 6l4 4"/></svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 20h9"/>
+<path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/>
+<path d="M14 6l4 4"/>
+</svg>
 </button>
+
 <button class="iconbtn" id="diceBtn" aria-label="Dado" title="Dado">
-<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1" fill="currentColor"/><circle cx="16" cy="8" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="8" cy="16" r="1" fill="currentColor"/><circle cx="16" cy="16" r="1" fill="currentColor"/></svg>
+<svg viewBox="0 0 24 24">
+<rect x="3" y="3" width="18" height="18" rx="4"/>
+<circle cx="8" cy="8" r="1" fill="currentColor"/>
+<circle cx="16" cy="8" r="1" fill="currentColor"/>
+<circle cx="12" cy="12" r="1" fill="currentColor"/>
+<circle cx="8" cy="16" r="1" fill="currentColor"/>
+<circle cx="16" cy="16" r="1" fill="currentColor"/>
+</svg>
 </button>
+
 <button class="iconbtn" id="coinBtn" aria-label="Testa o croce" title="Testa/Croce">
-<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5c-.7-.7-1.6-1-2.7-1-1.8 0-3 .9-3 2.2 0 3 6.4 1.4 6.4 4.4 0 1.3-1.2 2.3-3.1 2.3-1.2 0-2.3-.4-3.1-1.2M12 5.5v13"/></svg>
+<svg viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="9"/>
+<path d="M15.5 8.5c-.7-.7-1.6-1-2.7-1-1.8 0-3 .9-3 2.2 0 3 6.4 1.4 6.4 4.4 0 1.3-1.2 2.3-3.1 2.3-1.2 0-2.3-.4-3.1-1.2M12 5.5v13"/>
+</svg>
 </button>
+
 </div>
 
 <button class="timer" id="timerBtn" aria-label="Imposta timer">
-<span class="clock"><span class="mm" id="mm">00</span><span class="colon">:</span><span class="ss" id="ss">00</span></span>
+<span class="clock">
+<span class="mm" id="mm">00</span>
+<span class="colon">:</span>
+<span class="ss" id="ss">00</span>
+</span>
 <small>TIMER</small>
 </button>
 </section>
 
+<!-- AVVERSARIO: a destra -->
 <section class="player">
-<h2 class="player-name">TU</h2>
-<button class="lp" id="lp2">8000</button>
+<h2 class="player-name">AVVERSARIO</h2>
+<button class="lp" id="lp1">8000</button>
 </section>
+
 </main>
 
 <script>
@@ -192,15 +228,18 @@ function updateLP(id,n){
  const old=Number($(id).textContent);
  n=Math.max(0,Math.min(999999,Math.floor(n)));
  if(n===old)return;
+
  $(id).textContent=n;
  $(id).classList.add('changed');
  setTimeout(()=>$(id).classList.remove('changed'),300);
+
  log.push({id,delta:n-old});
  save();
 }
 
 function showEditor(id){
  const name=id==='lp1'?'AVVERSARIO':'TU';
+
  const o=document.createElement('div');
  o.className='overlay';
 
@@ -239,13 +278,17 @@ function showEditor(id){
  ['1','2','3','4','5','6','7','8','9','C','0','⌫'].forEach(k=>{
  const b=document.createElement('button');
  b.textContent=k;
+
  if(k==='C'||k==='⌫')b.className='special';
+
  b.onclick=()=>{
  if(k==='C')amount='';
  else if(k==='⌫')amount=amount.slice(0,-1);
  else if(amount.length<7)amount+=k;
+
  renderAmount();
  };
+
  keys.append(b);
  });
 
@@ -292,7 +335,9 @@ function showEditor(id){
  function apply(sign){
  const value=Number(amount);
  if(!value)return;
+
  updateLP(id,Number($(id).textContent)+sign*value);
+
  amount='';
  renderAmount();
  renderHistory();
@@ -421,7 +466,6 @@ function random(type){
  c.textContent=Math.random()<.5?'T':'C';
  r.append(c);
 
- // Riavvia l'animazione a ogni lancio.
  void c.offsetWidth;
  c.classList.add('rolling');
 
@@ -431,7 +475,6 @@ function random(type){
  die.textContent=['⚀','⚁','⚂','⚃','⚄','⚅'][Math.floor(Math.random()*6)];
  r.append(die);
 
- // Riavvia l'animazione a ogni lancio.
  void die.offsetWidth;
  die.classList.add('rolling');
  }
@@ -457,6 +500,7 @@ function paintTimer(n){
 
 function tick(){
  const n=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));
+
  timerLeft=n;
  paintTimer(n);
 
@@ -466,15 +510,18 @@ function tick(){
  timerOn=false;
  timerEnd=null;
  save();
+
  if(navigator.vibrate)navigator.vibrate([180,80,180]);
  }
 }
 
 function startTimer(n){
  clearInterval(timerJob);
+
  timerLeft=n;
  timerEnd=Date.now()+n*1000;
  timerOn=true;
+
  tick();
  timerJob=setInterval(tick,250);
  save();
@@ -490,6 +537,7 @@ $('timerBtn').onclick=()=>{
 
  function render(){
  const value=digits.padStart(4,'0').slice(-4);
+
  display.replaceChildren();
 
  const m=document.createElement('span');
@@ -520,6 +568,7 @@ $('timerBtn').onclick=()=>{
  if(k==='C')digits='';
  else if(k==='⌫')digits=digits.slice(0,-1);
  else if(digits.length<4)digits+=k;
+
  render();
  };
 
@@ -539,6 +588,7 @@ $('timerBtn').onclick=()=>{
 
  start.onclick=()=>{
  const value=digits.padStart(4,'0').slice(-4);
+
  const minutes=Number(value.slice(0,2));
  const seconds=Number(value.slice(2,4));
  const total=minutes*60+seconds;
