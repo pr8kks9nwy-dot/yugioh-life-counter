@@ -8,91 +8,594 @@
 <meta name="apple-mobile-web-app-title" content="Duel Assistant">
 <link rel="apple-touch-icon" href="./icon-180.png">
 <title>Duel Assistant</title>
+
 <style>
 :root{--taupe:#b7aa9a;--panel:#302c29;--dark:#211e1c;--orange:#f5822a;--orange-dark:#c85b10;--cream:#f5ede2;--muted:#c2b8ac}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{width:100%;height:100%;margin:0;overflow:hidden}body{position:fixed;inset:0;background:var(--taupe);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--cream);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-button,input,textarea{font:inherit}button{cursor:pointer;touch-action:manipulation;user-select:none}button:active{transform:scale(.95);filter:brightness(.85)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;margin:0;overflow:hidden}
+body{position:fixed;inset:0;background:var(--taupe);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--cream);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button,textarea{font:inherit}
+button{cursor:pointer;touch-action:manipulation;user-select:none}
+button:active{transform:scale(.95);filter:brightness(.85)}
+
 .app{height:100%;width:100%;max-width:1100px;margin:auto;padding:2vh 2vw;display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,17vw) minmax(0,1fr);align-items:center;gap:2vw}
 .player{height:min(78vh,460px);min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3vh;padding:2vw;border:2px solid #77695b;border-top:5px solid var(--orange);border-radius:20px;background:linear-gradient(145deg,#38322e,var(--dark))}
 .player-name{margin:0;color:var(--orange);font-size:clamp(11px,1.7vw,16px);font-weight:850;letter-spacing:1.3px}
 .lp{width:100%;min-width:0;padding:clamp(12px,3vh,28px) 2px;border:2px solid #554b43;border-radius:15px;background:#171513;color:var(--cream);font-size:clamp(38px,8.5vw,100px);font-weight:900;letter-spacing:-2px;line-height:1;text-align:center;font-variant-numeric:tabular-nums}
 .lp.changed{color:#ffad65;border-color:var(--orange);box-shadow:0 0 20px #f5822a66}
+
 .center{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5vh;min-width:0}
 .controls{width:100%;display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(6px,1.2vw,12px)}
 .iconbtn{width:100%;aspect-ratio:1;border:2px solid var(--orange-dark);border-radius:12px;background:var(--panel);color:var(--orange);display:flex;align-items:center;justify-content:center;padding:8px}
 .iconbtn svg{width:clamp(19px,3vw,28px);height:clamp(19px,3vw,28px);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .timer{width:min(100%,130px);min-width:90px;aspect-ratio:1.5;border:2px solid #66584c;border-radius:12px;background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 .clock{display:flex;align-items:baseline;font-size:clamp(21px,3.8vw,32px);font-weight:850;font-variant-numeric:tabular-nums}
-.mm{color:var(--orange)}.colon,.ss{color:var(--muted)}.timer small{color:var(--muted);font-size:9px;font-weight:800;letter-spacing:1px}
+.mm{color:var(--orange)}.colon,.ss{color:var(--muted)}
+.timer small{color:var(--muted);font-size:9px;font-weight:800;letter-spacing:1px}
 .rotate{display:none;position:fixed;inset:0;background:var(--taupe);color:var(--panel);align-items:center;justify-content:center;text-align:center;font-weight:800}
-.overlay{position:fixed;inset:0;z-index:10;background:#000b;display:flex;align-items:center;justify-content:center;padding:14px}
-.dialog{width:min(94vw,480px);max-height:92dvh;overflow:auto;padding:17px;border:2px solid var(--orange-dark);border-radius:18px;background:linear-gradient(145deg,#38322e,var(--dark));color:var(--cream)}
-.title{margin:0 0 13px;text-align:center;color:var(--orange);font-size:15px;letter-spacing:1px}
-.editor{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.current{padding:9px;background:#171513;border:1px solid #66584c;border-radius:9px;text-align:center;font-size:25px;font-weight:900;margin-bottom:8px}
-.amount{width:100%;padding:10px;background:#171513;color:var(--cream);border:2px solid var(--orange);border-radius:9px;font-size:22px;text-align:center}
-.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
-.keys button,.adjust button,.action{min-height:40px;border:1px solid #77695b;border-radius:9px;background:var(--panel);color:var(--cream);font-weight:800}
-.keys button{font-size:18px}.keys .special{color:var(--orange)}
-.adjust{display:grid;grid-template-columns:1fr 1fr;gap:7px}.adjust .plus,.primary{background:linear-gradient(145deg,#ff963f,#d9600d)!important;color:white!important;border-color:#ff9b45!important}
-.history-title{text-align:center;color:var(--orange);font-size:12px;letter-spacing:1px;margin:0 0 8px}
-.history{display:flex;flex-direction:column;gap:5px;max-height:230px;overflow:auto}
-.entry{display:flex;justify-content:space-between;padding:8px;border-radius:8px;background:#171513;font-weight:800;font-size:14px}.entry span:first-child{color:var(--muted)}.entry span:last-child{color:var(--orange)}
-.empty{text-align:center;color:var(--muted);font-size:12px;padding:15px 3px}
-.actions{display:flex;gap:8px;margin-top:12px}.actions>*{flex:1}
-.action{padding:8px 10px;color:var(--orange);border:2px solid var(--orange-dark);font-size:12px;letter-spacing:.4px}
-.random{width:min(90vw,320px);text-align:center}.result{min-height:110px;display:grid;place-items:center;color:var(--orange);font-size:78px;font-weight:900}.coin{width:88px;height:88px;border:5px double var(--orange);border-radius:50%;display:grid;place-items:center;color:var(--cream);font-size:28px;transform:rotate(-15deg)}
-.notes{width:min(92vw,480px)}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fields label{color:var(--orange);font-size:11px;font-weight:850}.fields textarea{width:100%;height:170px;display:block;margin-top:5px;padding:9px;background:#171513;color:var(--cream);border:2px solid #77695b;border-radius:9px;font-size:16px;resize:none}
-.timerdlg{width:min(90vw,330px);text-align:center}.timerinputs{display:flex;justify-content:center;align-items:center;gap:8px;margin:15px}.timerinputs input{width:78px;padding:11px 4px;background:#171513;color:var(--cream);border:2px solid var(--orange);border-radius:9px;font-size:24px;text-align:center}.timerinputs span{color:var(--muted);font-size:24px}
+
+.overlay{position:fixed;inset:0;z-index:10;background:#000b;display:flex;align-items:center;justify-content:center;padding:8px}
+.dialog{width:min(96vw,480px);height:min(94dvh,620px);overflow:hidden;padding:12px;border:2px solid var(--orange-dark);border-radius:16px;background:linear-gradient(145deg,#38322e,var(--dark));color:var(--cream);display:flex;flex-direction:column}
+.title{flex:none;margin:0 0 9px;text-align:center;color:var(--orange);font-size:14px;letter-spacing:1px}
+
+/* Finestra Life Points */
+.editor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:9px}
+.editor-left,.editor-right{min-width:0;min-height:0;display:flex;flex-direction:column}
+.current{flex:none;padding:7px;background:#171513;border:1px solid #66584c;border-radius:8px;text-align:center;font-size:23px;font-weight:900;margin-bottom:7px}
+.amount-display{flex:none;width:100%;padding:7px;background:#171513;color:var(--cream);border:2px solid var(--orange);border-radius:8px;font-size:22px;text-align:center;min-height:42px}
+.keypad-area{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:7px;flex:1;min-height:0;margin:7px 0}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:6px;min-height:0}
+.keys button,.adjust button,.action{min-height:0;border:1px solid #77695b;border-radius:9px;background:var(--panel);color:var(--cream);font-weight:800}
+.keys button{font-size:clamp(19px,3.2vh,25px)}
+.keys .special{color:var(--orange)}
+.adjust{display:grid;grid-template-columns:1fr;grid-template-rows:1fr 1fr;gap:7px;min-height:0}
+.adjust button{font-size:25px}
+.adjust .plus{background:linear-gradient(145deg,#ff963f,#d9600d);color:white;border-color:#ff9b45}
+.history-title{text-align:center;color:var(--orange);font-size:11px;letter-spacing:1px;margin:0 0 7px;flex:none}
+.history{display:flex;flex-direction:column;gap:4px;flex:1;min-height:0;overflow:hidden}
+.entry{display:flex;justify-content:space-between;padding:6px 7px;border-radius:7px;background:#171513;font-weight:800;font-size:12px;flex:none}
+.entry span:first-child{color:var(--muted)}
+.entry span:last-child{color:var(--orange)}
+.empty{text-align:center;color:var(--muted);font-size:11px;padding:12px 3px}
+.actions{display:flex;gap:7px;margin-top:8px;flex:none}
+.actions>*{flex:1}
+.action{padding:9px;color:var(--orange);border:2px solid var(--orange-dark);font-size:11px;letter-spacing:.4px}
+.primary{background:linear-gradient(145deg,#ff963f,#d9600d)!important;color:white!important;border-color:#ff9b45!important}
+
+/* Dado e moneta */
+.random{width:min(90vw,320px);height:auto;min-height:260px;text-align:center;justify-content:center}
+.result{min-height:120px;display:grid;place-items:center;color:var(--orange);font-size:78px;font-weight:900;perspective:500px}
+.coin{width:88px;height:88px;border:5px double var(--orange);border-radius:50%;display:grid;place-items:center;color:var(--cream);font-size:28px;backface-visibility:hidden}
+.coin.rolling{animation:coinSpin 1.05s cubic-bezier(.2,.7,.25,1)}
+.die{display:grid;place-items:center;width:100px;height:100px;border:3px solid var(--orange);border-radius:19px;background:linear-gradient(145deg,#48403a,#171513);color:var(--cream);font-size:76px;line-height:1;box-shadow:0 7px 20px #0007}
+.die.rolling{animation:diceRoll .8s cubic-bezier(.25,.7,.25,1)}
+@keyframes coinSpin{
+0%{transform:rotateY(0deg) rotateZ(-15deg) scale(.8)}
+25%{transform:rotateY(360deg) rotateZ(12deg) scale(1.12)}
+50%{transform:rotateY(720deg) rotateZ(-10deg) scale(.9)}
+75%{transform:rotateY(1080deg) rotateZ(8deg) scale(1.08)}
+100%{transform:rotateY(1440deg) rotateZ(0deg) scale(1)}
+}
+@keyframes diceRoll{
+0%{transform:translate(0,0) rotate(0) scale(.8)}
+15%{transform:translate(-24px,-12px) rotate(-35deg) scale(1.1)}
+30%{transform:translate(23px,-18px) rotate(75deg) scale(.95)}
+45%{transform:translate(-18px,12px) rotate(160deg) scale(1.08)}
+60%{transform:translate(16px,-8px) rotate(260deg) scale(.96)}
+75%{transform:translate(-7px,5px) rotate(330deg) scale(1.04)}
+100%{transform:translate(0,0) rotate(360deg) scale(1)}
+}
+
+/* Note */
+.notes{width:min(92vw,480px);height:min(75dvh,420px)}
+.notes textarea{width:100%;flex:1;min-height:0;padding:10px;background:#171513;color:var(--cream);border:2px solid #77695b;border-radius:9px;font-size:16px;resize:none;outline:none}
+
+/* Timer */
+.timerdlg{width:min(90vw,330px);height:auto;min-height:0;text-align:center;justify-content:center}
+.timer-display{font-size:36px;font-weight:900;color:var(--cream);margin:5px 0 10px;font-variant-numeric:tabular-nums}
+.timer-display .tm{color:var(--orange)}
+.timer-display .ts,.timer-display .tc{color:var(--muted)}
+.timer-keys{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,42px);gap:6px}
+.timer-keys button{border:1px solid #77695b;border-radius:8px;background:var(--panel);color:var(--cream);font-size:18px;font-weight:800}
+.timer-keys .special{color:var(--orange)}
+
 @media(orientation:portrait){.app{display:none}.rotate{display:flex}}
-@media(max-height:420px) and (orientation:landscape){.app{padding:5px 12px}.player{height:88vh;gap:10px;padding:7px}.lp{font-size:clamp(34px,8vw,68px);padding:8px 1px}.center{gap:7px}.controls{gap:6px}.iconbtn{padding:5px}.timer{width:90px;min-width:90px}.history{max-height:130px}.fields textarea{height:115px}}
+@media(max-height:420px) and (orientation:landscape){
+.app{padding:5px 12px}
+.player{height:88vh;gap:10px;padding:7px}
+.lp{font-size:clamp(34px,8vw,68px);padding:8px 1px}
+.center{gap:7px}
+.controls{gap:6px}
+.iconbtn{padding:5px}
+.timer{width:90px;min-width:90px}
+.dialog{height:96dvh;padding:7px}
+.editor{gap:6px}
+.current{font-size:18px;padding:4px}
+.amount-display{min-height:34px;padding:4px;font-size:18px}
+.keypad-area{grid-template-columns:minmax(0,1fr) 42px;gap:5px;margin:4px 0}
+.keys{gap:4px}
+.keys button{font-size:18px}
+.adjust{gap:4px}
+.adjust button{font-size:21px}
+.history-title{margin-bottom:4px}
+.entry{padding:3px 5px;font-size:10px}
+.actions{margin-top:5px}
+.action{padding:6px}
+.timer-keys{grid-template-rows:repeat(4,34px)}
+}
 </style>
 </head>
+
 <body>
 <div class="rotate">Ruota il dispositivo in orizzontale</div>
+
 <main class="app">
-<section class="player"><h1 class="player-name">AVVERSARIO</h1><button class="lp" id="lp1">8000</button></section>
+<section class="player">
+<h1 class="player-name">AVVERSARIO</h1>
+<button class="lp" id="lp1">8000</button>
+</section>
+
 <section class="center">
 <div class="controls">
-<button class="iconbtn" id="reset" aria-label="Reset duello" title="Reset duello"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5"/><path d="M19 12a7 7 0 1 1-2-5l3 5"/></svg></button>
-<button class="iconbtn" id="notesBtn" aria-label="Note" title="Note"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/><path d="M14 6l4 4"/></svg></button>
-<button class="iconbtn" id="diceBtn" aria-label="Dado" title="Dado"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1" fill="currentColor"/><circle cx="16" cy="8" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="8" cy="16" r="1" fill="currentColor"/><circle cx="16" cy="16" r="1" fill="currentColor"/></svg></button>
-<button class="iconbtn" id="coinBtn" aria-label="Testa o croce" title="Testa/Croce"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5c-.7-.7-1.6-1-2.7-1-1.8 0-3 .9-3 2.2 0 3 6.4 1.4 6.4 4.4 0 1.3-1.2 2.3-3.1 2.3-1.2 0-2.3-.4-3.1-1.2M12 5.5v13"/></svg></button>
+<button class="iconbtn" id="reset" aria-label="Reset duello" title="Reset duello">
+<svg viewBox="0 0 24 24"><path d="M20 7v5h-5"/><path d="M19 12a7 7 0 1 1-2-5l3 5"/></svg>
+</button>
+<button class="iconbtn" id="notesBtn" aria-label="Note" title="Note">
+<svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/><path d="M14 6l4 4"/></svg>
+</button>
+<button class="iconbtn" id="diceBtn" aria-label="Dado" title="Dado">
+<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1" fill="currentColor"/><circle cx="16" cy="8" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="8" cy="16" r="1" fill="currentColor"/><circle cx="16" cy="16" r="1" fill="currentColor"/></svg>
+</button>
+<button class="iconbtn" id="coinBtn" aria-label="Testa o croce" title="Testa/Croce">
+<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5c-.7-.7-1.6-1-2.7-1-1.8 0-3 .9-3 2.2 0 3 6.4 1.4 6.4 4.4 0 1.3-1.2 2.3-3.1 2.3-1.2 0-2.3-.4-3.1-1.2M12 5.5v13"/></svg>
+</button>
 </div>
-<button class="timer" id="timerBtn" aria-label="Imposta timer"><span class="clock"><span class="mm" id="mm">00</span><span class="colon">:</span><span class="ss" id="ss">00</span></span><small>TIMER</small></button>
+
+<button class="timer" id="timerBtn" aria-label="Imposta timer">
+<span class="clock"><span class="mm" id="mm">00</span><span class="colon">:</span><span class="ss" id="ss">00</span></span>
+<small>TIMER</small>
+</button>
 </section>
-<section class="player"><h2 class="player-name">TU</h2><button class="lp" id="lp2">8000</button></section>
+
+<section class="player">
+<h2 class="player-name">TU</h2>
+<button class="lp" id="lp2">8000</button>
+</section>
 </main>
+
 <script>
-const $=id=>document.getElementById(id),KEY='duel-assistant-data';
-let log=[],notesSidare='',notesHand='',timerEnd=null,timerLeft=0,timerOn=false,timerJob=null;
-function save(){try{localStorage.setItem(KEY,JSON.stringify({lp1:$('lp1').textContent,lp2:$('lp2').textContent,duelLog:log,notesSidare,notesHand,timerEnd,timerLeft,timerOn}))}catch(e){}}
-function updateLP(id,n){let old=+$ (id).textContent;n=Math.max(0,Math.min(999999,Math.floor(n)));if(n===old)return;$ (id).textContent=n;$(id).classList.add('changed');setTimeout(()=>$(id).classList.remove('changed'),300);log.push({id,delta:n-old});save()}
-function showEditor(id){
- const name=id==='lp1'?'AVVERSARIO':'TU',o=document.createElement('div');o.className='overlay';const d=document.createElement('section');d.className='dialog editor';d.setAttribute('role','dialog');
- const left=document.createElement('div'),right=document.createElement('div'),t=document.createElement('h2');t.className='title';t.textContent=name;left.append(t);
- const cur=document.createElement('div');cur.className='current';const input=document.createElement('input');input.className='amount';input.type='number';input.inputMode='numeric';input.placeholder='Importo';
- const keys=document.createElement('div');keys.className='keys';
- ['1','2','3','4','5','6','7','8','9','C','0','⌫'].forEach(k=>{let b=document.createElement('button');b.textContent=k;if(k==='C'||k==='⌫')b.className='special';b.onclick=()=>{input.value=k==='C'?'':k==='⌫'?input.value.slice(0,-1):input.value+k};keys.append(b)});
- const adjust=document.createElement('div');adjust.className='adjust';const minus=document.createElement('button'),plus=document.createElement('button');minus.textContent='−';plus.textContent='+';plus.className='plus';
- const histTitle=document.createElement('h3');histTitle.className='history-title';histTitle.textContent='STORICO';const hist=document.createElement('div');hist.className='history';
- function render(){cur.textContent=$(id).textContent+' LP';hist.replaceChildren();let a=log.filter(x=>x.id===id);if(!a.length){let e=document.createElement('div');e.className='empty';e.textContent='Nessuna variazione registrata';hist.append(e)}a.forEach((x,i)=>{let e=document.createElement('div');e.className='entry';let n=document.createElement('span'),v=document.createElement('span');n.textContent=(i+1)+'.';v.textContent=(x.delta>0?'+':'−')+Math.abs(x.delta).toLocaleString('it-IT');e.append(n,v);hist.append(e)})}
- function apply(sign){let amount=Math.max(0,Math.floor(+input.value||0));if(!amount)return;updateLP(id,(+$(id).textContent)+sign*amount);input.value='';render()}
- minus.onclick=()=>apply(-1);plus.onclick=()=>apply(1);left.append(cur,input,keys,adjust);adjust.append(minus,plus);right.append(histTitle,hist);
- const actions=document.createElement('div');actions.className='actions';actions.style.gridColumn='1/-1';let close=document.createElement('button');close.className='action';close.textContent='CHIUDI';close.onclick=()=>o.remove();actions.append(close);d.append(left,right,actions);o.append(d);document.body.append(o);o.onclick=e=>{if(e.target===o)o.remove()};render();input.focus({preventScroll:true});
+const $=id=>document.getElementById(id);
+const KEY='duel-assistant-data';
+
+let log=[];
+let notesText='';
+let timerEnd=null;
+let timerLeft=0;
+let timerOn=false;
+let timerJob=null;
+
+function save(){
+ try{
+ localStorage.setItem(KEY,JSON.stringify({
+ lp1:$('lp1').textContent,
+ lp2:$('lp2').textContent,
+ duelLog:log,
+ notesText,
+ timerEnd,
+ timerLeft,
+ timerOn
+ }));
+ }catch(e){}
 }
-$('lp1').onclick=()=>showEditor('lp1');$('lp2').onclick=()=>showEditor('lp2');
-function modal(title,cls='dialog'){let o=document.createElement('div');o.className='overlay';let d=document.createElement('section');d.className='dialog '+cls;let h=document.createElement('h2');h.className='title';h.textContent=title;d.append(h);o.append(d);document.body.append(o);o.onclick=e=>{if(e.target===o)o.remove()};return{o,d}}
-$('reset').onclick=()=>{if(confirm('Azzerare il duello? I Life Points torneranno a 8000 e gli storici e le note saranno cancellati.')){$('lp1').textContent=$('lp2').textContent='8000';log=[];notesSidare=notesHand='';save()}};
-$('notesBtn').onclick=()=>{let {o,d}=modal('NOTE DEL DUELLO','notes');let f=document.createElement('div');f.className='fields';[['SIDARE',notesSidare,'Carte da togliere e inserire...',v=>notesSidare=v],['CARTE IN MANO',notesHand,'Carte in mano e promemoria...',v=>notesHand=v]].forEach(([label,val,ph,fn])=>{let w=document.createElement('div'),l=document.createElement('label'),a=document.createElement('textarea');l.textContent=label;a.placeholder=ph;a.value=val;a.oninput=()=>{fn(a.value);save()};w.append(l,a);f.append(w)});let ac=document.createElement('div');ac.className='actions';let b=document.createElement('button');b.className='action primary';b.textContent='CHIUDI';b.onclick=()=>o.remove();ac.append(b);d.append(f,ac)};
-function random(type){let {o,d}=modal(type==='coin'?'TESTA / CROCE':'DADO','random');let r=document.createElement('div');r.className='result';let ac=document.createElement('div');ac.className='actions';let again=document.createElement('button'),close=document.createElement('button');again.className='action primary';again.textContent='RILANCIA';close.className='action';close.textContent='CHIUDI';function roll(){r.replaceChildren();if(type==='coin'){let c=document.createElement('span');c.className='coin';c.textContent=Math.random()<.5?'T':'C';r.append(c)}else r.textContent=['⚀','⚁','⚂','⚃','⚄','⚅'][Math.floor(Math.random()*6)]}again.onclick=roll;close.onclick=()=>o.remove();ac.append(again,close);d.append(r,ac);roll()}
-$('coinBtn').onclick=()=>random('coin');$('diceBtn').onclick=()=>random('dice');
-function paintTimer(n){n=Math.max(0,n|0);$('mm').textContent=String(Math.floor(n/60)).padStart(2,'0');$('ss').textContent=String(n%60).padStart(2,'0')}
-function tick(){let n=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));timerLeft=n;paintTimer(n);if(!n){clearInterval(timerJob);timerJob=null;timerOn=false;timerEnd=null;save();if(navigator.vibrate)navigator.vibrate([180,80,180])}}
-function startTimer(n){clearInterval(timerJob);timerLeft=n;timerEnd=Date.now()+n*1000;timerOn=true;tick();timerJob=setInterval(tick,250);save()}
-$('timerBtn').onclick=()=>{let {o,d}=modal('TIMER','timerdlg'),row=document.createElement('div');row.className='timerinputs';let m=document.createElement('input'),s=document.createElement('input'),sep=document.createElement('span');m.type=s.type='number';m.inputMode=s.inputMode='numeric';m.placeholder='MM';s.placeholder='SS';m.min=s.min='0';m.value=String(Math.floor(timerLeft/60)).padStart(2,'0');s.value=String(timerLeft%60).padStart(2,'0');sep.textContent=':';row.append(m,sep,s);let ac=document.createElement('div');ac.className='actions';let go=document.createElement('button'),close=document.createElement('button');go.className='action primary';go.textContent='AVVIA';close.className='action';close.textContent='CHIUDI';go.onclick=()=>{let n=Math.max(0,Math.min(999,+m.value||0))*60+Math.max(0,Math.min(59,+s.value||0));if(n){startTimer(n);o.remove()}};close.onclick=()=>o.remove();ac.append(go,close);d.append(row,ac);m.focus({preventScroll:true})};
-try{let x=JSON.parse(localStorage.getItem(KEY)||'null');if(x){if(x.lp1!==undefined)$('lp1').textContent=x.lp1;if(x.lp2!==undefined)$('lp2').textContent=x.lp2;if(Array.isArray(x.duelLog))log=x.duelLog;notesSidare=x.notesSidare||x.notes||'';notesHand=x.notesHand||'';if(x.timerOn&&x.timerEnd>Date.now()){timerEnd=x.timerEnd;timerOn=true;timerJob=setInterval(tick,250);tick()}else{timerLeft=Math.max(0,x.timerLeft||0);paintTimer(timerLeft)}}}catch(e){paintTimer(0)}
+
+function updateLP(id,n){
+ const old=Number($(id).textContent);
+ n=Math.max(0,Math.min(999999,Math.floor(n)));
+ if(n===old)return;
+ $(id).textContent=n;
+ $(id).classList.add('changed');
+ setTimeout(()=>$(id).classList.remove('changed'),300);
+ log.push({id,delta:n-old});
+ save();
+}
+
+function showEditor(id){
+ const name=id==='lp1'?'AVVERSARIO':'TU';
+ const o=document.createElement('div');
+ o.className='overlay';
+
+ const d=document.createElement('section');
+ d.className='dialog editor';
+
+ const left=document.createElement('div');
+ left.className='editor-left';
+
+ const right=document.createElement('div');
+ right.className='editor-right';
+
+ const title=document.createElement('h2');
+ title.className='title';
+ title.textContent=name;
+
+ const cur=document.createElement('div');
+ cur.className='current';
+
+ const display=document.createElement('div');
+ display.className='amount-display';
+ display.textContent='0';
+
+ const keypadArea=document.createElement('div');
+ keypadArea.className='keypad-area';
+
+ const keys=document.createElement('div');
+ keys.className='keys';
+
+ let amount='';
+
+ function renderAmount(){
+ display.textContent=amount||'0';
+ }
+
+ ['1','2','3','4','5','6','7','8','9','C','0','⌫'].forEach(k=>{
+ const b=document.createElement('button');
+ b.textContent=k;
+ if(k==='C'||k==='⌫')b.className='special';
+ b.onclick=()=>{
+ if(k==='C')amount='';
+ else if(k==='⌫')amount=amount.slice(0,-1);
+ else if(amount.length<7)amount+=k;
+ renderAmount();
+ };
+ keys.append(b);
+ });
+
+ const adjust=document.createElement('div');
+ adjust.className='adjust';
+
+ const minus=document.createElement('button');
+ const plus=document.createElement('button');
+
+ minus.textContent='−';
+ plus.textContent='+';
+ plus.className='plus';
+
+ function renderHistory(){
+ cur.textContent=Number($(id).textContent).toLocaleString('it-IT')+' LP';
+ hist.replaceChildren();
+
+ const entries=log.filter(x=>x.id===id);
+
+ if(!entries.length){
+ const e=document.createElement('div');
+ e.className='empty';
+ e.textContent='Nessuna variazione registrata';
+ hist.append(e);
+ return;
+ }
+
+ entries.forEach((x,i)=>{
+ const e=document.createElement('div');
+ e.className='entry';
+
+ const n=document.createElement('span');
+ const v=document.createElement('span');
+
+ n.textContent=(i+1)+'.';
+ v.textContent=(x.delta>0?'+':'−')+
+ Math.abs(x.delta).toLocaleString('it-IT');
+
+ e.append(n,v);
+ hist.append(e);
+ });
+ }
+
+ function apply(sign){
+ const value=Number(amount);
+ if(!value)return;
+ updateLP(id,Number($(id).textContent)+sign*value);
+ amount='';
+ renderAmount();
+ renderHistory();
+ }
+
+ minus.onclick=()=>apply(-1);
+ plus.onclick=()=>apply(1);
+
+ adjust.append(minus,plus);
+ keypadArea.append(keys,adjust);
+
+ const histTitle=document.createElement('h3');
+ histTitle.className='history-title';
+ histTitle.textContent='STORICO';
+
+ const hist=document.createElement('div');
+ hist.className='history';
+
+ left.append(title,cur,display,keypadArea);
+ right.append(histTitle,hist);
+
+ const actions=document.createElement('div');
+ actions.className='actions';
+ actions.style.gridColumn='1/-1';
+
+ const close=document.createElement('button');
+ close.className='action';
+ close.textContent='CHIUDI';
+ close.onclick=()=>o.remove();
+
+ actions.append(close);
+ d.append(left,right,actions);
+ o.append(d);
+
+ document.body.append(o);
+ o.onclick=e=>{if(e.target===o)o.remove()};
+
+ renderHistory();
+}
+
+$('lp1').onclick=()=>showEditor('lp1');
+$('lp2').onclick=()=>showEditor('lp2');
+
+function modal(title,cls='dialog'){
+ const o=document.createElement('div');
+ o.className='overlay';
+
+ const d=document.createElement('section');
+ d.className='dialog '+cls;
+
+ const h=document.createElement('h2');
+ h.className='title';
+ h.textContent=title;
+
+ d.append(h);
+ o.append(d);
+ document.body.append(o);
+
+ o.onclick=e=>{if(e.target===o)o.remove()};
+
+ return{o,d};
+}
+
+$('reset').onclick=()=>{
+ if(confirm('Azzerare il duello? I Life Points torneranno a 8000 e gli storici e le note saranno cancellati.')){
+ $('lp1').textContent='8000';
+ $('lp2').textContent='8000';
+ log=[];
+ notesText='';
+ save();
+ }
+};
+
+$('notesBtn').onclick=()=>{
+ const {o,d}=modal('NOTE DEL DUELLO','notes');
+
+ const area=document.createElement('textarea');
+ area.placeholder='Scrivi qui le tue note...';
+ area.value=notesText;
+
+ area.oninput=()=>{
+ notesText=area.value;
+ save();
+ };
+
+ const actions=document.createElement('div');
+ actions.className='actions';
+
+ const close=document.createElement('button');
+ close.className='action primary';
+ close.textContent='CHIUDI';
+ close.onclick=()=>o.remove();
+
+ actions.append(close);
+ d.append(area,actions);
+};
+
+/* Lancio animato di dado e moneta */
+function random(type){
+ const {o,d}=modal(
+ type==='coin'?'TESTA / CROCE':'DADO',
+ 'random'
+ );
+
+ const r=document.createElement('div');
+ r.className='result';
+
+ const ac=document.createElement('div');
+ ac.className='actions';
+
+ const again=document.createElement('button');
+ const close=document.createElement('button');
+
+ again.className='action primary';
+ again.textContent='RILANCIA';
+
+ close.className='action';
+ close.textContent='CHIUDI';
+
+ function roll(){
+ r.replaceChildren();
+
+ if(type==='coin'){
+ const c=document.createElement('span');
+ c.className='coin';
+ c.textContent=Math.random()<.5?'T':'C';
+ r.append(c);
+
+ // Riavvia l'animazione a ogni lancio.
+ void c.offsetWidth;
+ c.classList.add('rolling');
+
+ }else{
+ const die=document.createElement('span');
+ die.className='die';
+ die.textContent=['⚀','⚁','⚂','⚃','⚄','⚅'][Math.floor(Math.random()*6)];
+ r.append(die);
+
+ // Riavvia l'animazione a ogni lancio.
+ void die.offsetWidth;
+ die.classList.add('rolling');
+ }
+ }
+
+ again.onclick=roll;
+ close.onclick=()=>o.remove();
+
+ ac.append(again,close);
+ d.append(r,ac);
+ roll();
+}
+
+$('coinBtn').onclick=()=>random('coin');
+$('diceBtn').onclick=()=>random('dice');
+
+/* Timer */
+function paintTimer(n){
+ n=Math.max(0,n|0);
+ $('mm').textContent=String(Math.floor(n/60)).padStart(2,'0');
+ $('ss').textContent=String(n%60).padStart(2,'0');
+}
+
+function tick(){
+ const n=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));
+ timerLeft=n;
+ paintTimer(n);
+
+ if(!n){
+ clearInterval(timerJob);
+ timerJob=null;
+ timerOn=false;
+ timerEnd=null;
+ save();
+ if(navigator.vibrate)navigator.vibrate([180,80,180]);
+ }
+}
+
+function startTimer(n){
+ clearInterval(timerJob);
+ timerLeft=n;
+ timerEnd=Date.now()+n*1000;
+ timerOn=true;
+ tick();
+ timerJob=setInterval(tick,250);
+ save();
+}
+
+$('timerBtn').onclick=()=>{
+ const {o,d}=modal('TIMER','timerdlg');
+
+ let digits='';
+
+ const display=document.createElement('div');
+ display.className='timer-display';
+
+ function render(){
+ const value=digits.padStart(4,'0').slice(-4);
+ display.replaceChildren();
+
+ const m=document.createElement('span');
+ const c=document.createElement('span');
+ const s=document.createElement('span');
+
+ m.className='tm';
+ c.className='tc';
+ s.className='ts';
+
+ m.textContent=value.slice(0,2);
+ c.textContent=':';
+ s.textContent=value.slice(2,4);
+
+ display.append(m,c,s);
+ }
+
+ const keys=document.createElement('div');
+ keys.className='timer-keys';
+
+ ['1','2','3','4','5','6','7','8','9','C','0','⌫'].forEach(k=>{
+ const b=document.createElement('button');
+ b.textContent=k;
+
+ if(k==='C'||k==='⌫')b.className='special';
+
+ b.onclick=()=>{
+ if(k==='C')digits='';
+ else if(k==='⌫')digits=digits.slice(0,-1);
+ else if(digits.length<4)digits+=k;
+ render();
+ };
+
+ keys.append(b);
+ });
+
+ const actions=document.createElement('div');
+ actions.className='actions';
+
+ const start=document.createElement('button');
+ start.className='action primary';
+ start.textContent='AVVIA';
+
+ const close=document.createElement('button');
+ close.className='action';
+ close.textContent='CHIUDI';
+
+ start.onclick=()=>{
+ const value=digits.padStart(4,'0').slice(-4);
+ const minutes=Number(value.slice(0,2));
+ const seconds=Number(value.slice(2,4));
+ const total=minutes*60+seconds;
+
+ if(total>0){
+ startTimer(total);
+ o.remove();
+ }
+ };
+
+ close.onclick=()=>o.remove();
+
+ actions.append(start,close);
+ d.append(display,keys,actions);
+
+ if(timerLeft>0){
+ const m=String(Math.floor(timerLeft/60)).padStart(2,'0');
+ const s=String(timerLeft%60).padStart(2,'0');
+ digits=m+s;
+ }
+
+ render();
+};
+
+/* Caricamento dati salvati */
+try{
+ const x=JSON.parse(localStorage.getItem(KEY)||'null');
+
+ if(x){
+ if(x.lp1!==undefined)$('lp1').textContent=x.lp1;
+ if(x.lp2!==undefined)$('lp2').textContent=x.lp2;
+
+ if(Array.isArray(x.duelLog))log=x.duelLog;
+
+ notesText=x.notesText||'';
+
+ if(x.timerOn&&x.timerEnd>Date.now()){
+ timerEnd=x.timerEnd;
+ timerOn=true;
+ timerJob=setInterval(tick,250);
+ tick();
+ }else{
+ timerLeft=Math.max(0,x.timerLeft||0);
+ paintTimer(timerLeft);
+ }
+ }
+}catch(e){
+ paintTimer(0);
+}
+
 if(!timerOn)paintTimer(timerLeft);
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+
+if('serviceWorker'in navigator&&location.protocol.startsWith('http')){
+ addEventListener('load',()=>{
+ navigator.serviceWorker.register('./sw.js').catch(()=>{});
+ });
+}
 </script>
-</body></html>
+</body>
+</html>
