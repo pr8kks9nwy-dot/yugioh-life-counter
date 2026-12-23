@@ -29,29 +29,30 @@ button:active{transform:scale(.95);filter:brightness(.85)}
 .controls{width:100%;display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(6px,1.2vw,12px)}
 .iconbtn{width:100%;aspect-ratio:1;border:2px solid var(--orange-dark);border-radius:12px;background:var(--panel);color:var(--orange);display:flex;align-items:center;justify-content:center;padding:8px}
 .iconbtn svg{width:clamp(19px,3vw,28px);height:clamp(19px,3vw,28px);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.timer{width:min(100%,130px);min-width:90px;aspect-ratio:1.5;border:2px solid #66584c;border-radius:12px;background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.timer{width:min(100%,145px);min-width:100px;aspect-ratio:1.5;border:2px solid #66584c;border-radius:12px;background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 .clock{display:flex;align-items:baseline;font-size:clamp(21px,3.8vw,32px);font-weight:850;font-variant-numeric:tabular-nums}
 .mm{color:var(--orange)}.colon,.ss{color:var(--muted)}
 .timer small{color:var(--muted);font-size:9px;font-weight:800;letter-spacing:1px}
-.rotate{display:none;position:fixed;inset:0;background:var(--taupe);color:var(--panel);align-items:center;justify-content:center;text-align:center;font-weight:800}
 
 .overlay{position:fixed;inset:0;z-index:10;background:#000b;display:flex;align-items:center;justify-content:center;padding:8px}
 .dialog{width:min(96vw,480px);height:min(94dvh,620px);overflow:hidden;padding:12px;border:2px solid var(--orange-dark);border-radius:16px;background:linear-gradient(145deg,#38322e,var(--dark));color:var(--cream);display:flex;flex-direction:column}
 .title{flex:none;margin:0 0 9px;text-align:center;color:var(--orange);font-size:14px;letter-spacing:1px}
 
-/* Finestra Life Points */
+/* Life Points */
 .editor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:9px}
 .editor-left,.editor-right{min-width:0;min-height:0;display:flex;flex-direction:column}
 .current{flex:none;padding:7px;background:#171513;border:1px solid #66584c;border-radius:8px;text-align:center;font-size:23px;font-weight:900;margin-bottom:7px}
 .amount-display{flex:none;width:100%;padding:7px;background:#171513;color:var(--cream);border:2px solid var(--orange);border-radius:8px;font-size:22px;text-align:center;min-height:42px}
-.keypad-area{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:7px;flex:1;min-height:0;margin:7px 0}
-.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:6px;min-height:0}
+.keypad-area{display:grid;grid-template-columns:minmax(0,1fr) 58px;gap:9px;flex:1;min-height:0;margin:7px 0}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:8px;min-height:0;min-width:0}
 .keys button,.adjust button,.action{min-height:0;border:1px solid #77695b;border-radius:9px;background:var(--panel);color:var(--cream);font-weight:800}
-.keys button{font-size:clamp(19px,3.2vh,25px)}
+.keys button{font-size:clamp(23px,4vh,34px)}
 .keys .special{color:var(--orange)}
-.adjust{display:grid;grid-template-columns:1fr;grid-template-rows:1fr 1fr;gap:7px;min-height:0}
-.adjust button{font-size:25px}
+.adjust{display:grid;grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:8px;min-height:0;min-width:0}
+.adjust button{font-size:clamp(25px,4vh,34px);min-width:0;white-space:nowrap;overflow:hidden}
+.adjust .clear{color:var(--orange);font-size:inherit;letter-spacing:0;padding:2px}
 .adjust .plus{background:linear-gradient(145deg,#ff963f,#d9600d);color:white;border-color:#ff9b45}
+
 .history-title{text-align:center;color:var(--orange);font-size:11px;letter-spacing:1px;margin:0 0 7px;flex:none}
 .history{display:flex;flex-direction:column;gap:4px;flex:1;min-height:0;overflow:hidden}
 .entry{display:flex;justify-content:space-between;padding:6px 7px;border-radius:7px;background:#171513;font-weight:800;font-size:12px;flex:none}
@@ -62,6 +63,34 @@ button:active{transform:scale(.95);filter:brightness(.85)}
 .actions>*{flex:1}
 .action{padding:9px;color:var(--orange);border:2px solid var(--orange-dark);font-size:11px;letter-spacing:.4px}
 .primary{background:linear-gradient(145deg,#ff963f,#d9600d)!important;color:white!important;border-color:#ff9b45!important}
+
+/* Conferma reset */
+.confirm-dialog{
+ width:min(92vw,360px);
+ height:auto;
+ min-height:0;
+ padding:22px 18px;
+ text-align:center;
+ justify-content:center;
+ gap:12px;
+}
+.confirm-dialog .title{
+ font-size:17px;
+ margin:0;
+}
+.confirm-message{
+ margin:0;
+ color:var(--cream);
+ font-size:14px;
+ line-height:1.5;
+}
+.confirm-dialog .actions{
+ margin-top:8px;
+}
+.confirm-dialog .action{
+ min-height:42px;
+ font-size:12px;
+}
 
 /* Dado e moneta */
 .random{width:min(90vw,320px);height:auto;min-height:260px;text-align:center;justify-content:center}
@@ -101,11 +130,101 @@ button:active{transform:scale(.95);filter:brightness(.85)}
 .timer-keys button{border:1px solid #77695b;border-radius:8px;background:var(--panel);color:var(--cream);font-size:18px;font-weight:800}
 .timer-keys .special{color:var(--orange)}
 
-@media(orientation:portrait){
-.app{display:none}
-.rotate{display:flex}
+/* Orizzontale: aree indipendenti, storico separato dal tastierino */
+@media(orientation:landscape){
+.editor{
+ width:min(94vw,760px);
+ height:min(94dvh,620px);
+ grid-template-columns:minmax(0,1fr) minmax(105px,.38fr);
+ grid-template-rows:minmax(0,1fr) auto;
+ grid-template-areas:"left history" "actions actions";
+ gap:12px;
+ padding:14px;
+}
+.editor-left{grid-area:left;min-height:0;min-width:0}
+.editor-right{grid-area:history;min-height:0;min-width:0;display:flex;flex-direction:column;overflow:hidden}
+.editor>.actions{grid-area:actions;margin-top:0}
+.editor .title{font-size:16px;margin-bottom:9px}
+.editor .current{font-size:clamp(22px,3.5vh,30px);padding:8px;margin-bottom:8px}
+.editor .amount-display{font-size:clamp(24px,4vh,34px);min-height:48px;padding:8px}
+.editor .keypad-area{
+ grid-template-columns:minmax(0,1fr) clamp(66px,8vw,88px);
+ gap:10px;
+ margin:10px 0 5px;
+}
+.editor .keys{gap:9px}
+.editor .keys button{width:100%;height:100%;font-size:clamp(26px,5vh,42px);border-radius:12px}
+.editor .adjust{grid-template-rows:repeat(3,minmax(0,1fr));gap:9px}
+.editor .adjust button{width:100%;height:100%;font-size:clamp(28px,5vh,40px);border-radius:12px}
+.editor .history-title{font-size:12px;margin:0 0 6px}
+.editor .history{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;gap:4px}
+.editor .entry{padding:5px 7px;font-size:11px}
+.editor .empty{font-size:10px;padding:8px 3px}
 }
 
+/* Verticale */
+@media(orientation:portrait){
+.app{
+ display:grid;
+ grid-template-columns:minmax(0,1fr);
+ grid-template-rows:auto auto auto;
+ justify-items:stretch;
+ align-content:space-evenly;
+ gap:1.5vh;
+ padding:2vh 5vw;
+}
+.app>.player:first-child{order:3}
+.app>.center{order:2}
+.app>.player:last-child{order:1}
+.player{height:auto;min-height:0;width:100%;padding:2vh 4vw;gap:1vh;border-radius:16px}
+.player-name{font-size:clamp(12px,3.5vw,16px)}
+.lp{font-size:clamp(38px,10vw,62px);padding:1.5vh 2px;letter-spacing:-1px}
+.center{width:100%;gap:1.5vh}
+.controls{width:100%;grid-template-columns:repeat(4,minmax(0,1fr));gap:2vw}
+.iconbtn{aspect-ratio:1;padding:8px}
+.iconbtn svg{width:clamp(20px,6vw,28px);height:clamp(20px,6vw,28px)}
+.timer{width:145px;min-width:145px;aspect-ratio:1.8}
+
+/* Finestra calcolatrice verticale */
+.editor{
+ display:flex;
+ flex-direction:column;
+ width:min(96vw,480px);
+ height:calc(100dvh - 16px);
+ max-height:calc(100dvh - 16px);
+ padding:8px;
+ gap:5px;
+ overflow:hidden;
+}
+.editor-left{display:contents}
+.editor .title{order:1;margin:0;font-size:14px;padding:1px 0}
+.editor .current{order:2;width:100%;padding:5px;margin:0;font-size:clamp(22px,5.5vw,29px)}
+.editor .amount-display{order:3;width:100%;min-height:40px;padding:5px;font-size:clamp(23px,6vw,31px)}
+.editor .keypad-area{
+ order:4;
+ display:grid;
+ grid-template-columns:minmax(0,1fr) 52px;
+ gap:6px;
+ width:100%;
+ height:clamp(145px,25dvh,220px);
+ flex:none;
+ min-height:0;
+ margin:0;
+}
+.editor .keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:6px;width:100%;min-height:0}
+.editor .keys button{width:100%;height:100%;min-height:0;border-radius:9px;font-size:clamp(22px,6vw,32px)}
+.editor .adjust{grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:6px}
+.editor .adjust button{width:100%;min-height:0;font-size:clamp(25px,7vw,34px);border-radius:9px;padding:1px}
+.editor .editor-right{order:5;display:flex;flex-direction:column;flex:1;min-height:0;width:100%;overflow:hidden}
+.editor .history-title{font-size:11px;margin:0 0 3px}
+.editor .history{overflow-y:auto;overscroll-behavior:contain;gap:3px}
+.editor .entry{padding:4px 7px;font-size:12px}
+.editor .empty{font-size:11px;padding:5px}
+.editor>.actions{order:6;margin-top:0;width:100%}
+.editor>.actions .action{min-height:34px;padding:5px;font-size:12px}
+}
+
+/* Schermi bassi in orizzontale */
 @media(max-height:420px) and (orientation:landscape){
 .app{padding:5px 12px}
 .player{height:88vh;gap:10px;padding:7px}
@@ -113,31 +232,44 @@ button:active{transform:scale(.95);filter:brightness(.85)}
 .center{gap:7px}
 .controls{gap:6px}
 .iconbtn{padding:5px}
-.timer{width:90px;min-width:90px}
-.dialog{height:96dvh;padding:7px}
-.editor{gap:6px}
-.current{font-size:18px;padding:4px}
-.amount-display{min-height:34px;padding:4px;font-size:18px}
-.keypad-area{grid-template-columns:minmax(0,1fr) 42px;gap:5px;margin:4px 0}
-.keys{gap:4px}
-.keys button{font-size:18px}
-.adjust{gap:4px}
-.adjust button{font-size:21px}
-.history-title{margin-bottom:4px}
-.entry{padding:3px 5px;font-size:10px}
-.actions{margin-top:5px}
-.action{padding:6px}
+.timer{width:145px;min-width:110px}
+.editor{height:96dvh;padding:8px;gap:6px}
+.editor .title{margin-bottom:4px}
+.editor .current{font-size:18px;padding:4px;margin-bottom:4px}
+.editor .amount-display{min-height:32px;padding:4px;font-size:18px}
+.editor .keypad-area{grid-template-columns:minmax(0,1fr) 58px;gap:6px;margin:5px 0}
+.editor .keys{gap:5px}
+.editor .keys button{font-size:clamp(20px,4vh,27px)}
+.editor .adjust{gap:5px}
+.editor .adjust button{font-size:22px}
+.editor .history-title{margin-bottom:4px}
+.editor .entry{padding:3px 5px;font-size:10px}
+.editor .empty{font-size:9px;padding:5px}
+.editor>.actions{margin-top:4px}
+.editor>.actions .action{padding:5px}
 .timer-keys{grid-template-rows:repeat(4,34px)}
+}
+
+/* Schermi verticali bassi */
+@media(max-height:650px) and (orientation:portrait){
+.editor{gap:4px;padding:6px}
+.editor .keypad-area{height:clamp(125px,21dvh,165px);grid-template-columns:minmax(0,1fr) 48px;gap:5px}
+.editor .keys{gap:5px}
+.editor .keys button{font-size:clamp(20px,5.5vw,27px)}
+.editor .adjust{gap:5px}
+.editor .adjust button{font-size:25px}
+.editor .current{padding:4px;font-size:21px}
+.editor .amount-display{min-height:34px;padding:4px}
+.editor .history-title{margin-bottom:2px}
+.editor .entry{padding:3px 6px}
+.editor>.actions .action{min-height:30px;padding:3px}
 }
 </style>
 </head>
 
 <body>
-<div class="rotate">Ruota il dispositivo in orizzontale</div>
-
 <main class="app">
 
-<!-- TU: a sinistra -->
 <section class="player">
 <h1 class="player-name">TU</h1>
 <button class="lp" id="lp2">8000</button>
@@ -145,58 +277,29 @@ button:active{transform:scale(.95);filter:brightness(.85)}
 
 <section class="center">
 <div class="controls">
-
 <button class="iconbtn" id="reset" aria-label="Reset duello" title="Reset duello">
-<svg viewBox="0 0 24 24">
-<path d="M20 7v5h-5"/>
-<path d="M19 12a7 7 0 1 1-2-5l3 5"/>
-</svg>
+<svg viewBox="0 0 24 24"><path d="M20 7v5h-5"/><path d="M19 12a7 7 0 1 1-2-5l3 5"/></svg>
 </button>
-
 <button class="iconbtn" id="notesBtn" aria-label="Note" title="Note">
-<svg viewBox="0 0 24 24">
-<path d="M12 20h9"/>
-<path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/>
-<path d="M14 6l4 4"/>
-</svg>
+<svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/><path d="M14 6l4 4"/></svg>
 </button>
-
 <button class="iconbtn" id="diceBtn" aria-label="Dado" title="Dado">
-<svg viewBox="0 0 24 24">
-<rect x="3" y="3" width="18" height="18" rx="4"/>
-<circle cx="8" cy="8" r="1" fill="currentColor"/>
-<circle cx="16" cy="8" r="1" fill="currentColor"/>
-<circle cx="12" cy="12" r="1" fill="currentColor"/>
-<circle cx="8" cy="16" r="1" fill="currentColor"/>
-<circle cx="16" cy="16" r="1" fill="currentColor"/>
-</svg>
+<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1" fill="currentColor"/><circle cx="16" cy="8" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="8" cy="16" r="1" fill="currentColor"/><circle cx="16" cy="16" r="1" fill="currentColor"/></svg>
 </button>
-
 <button class="iconbtn" id="coinBtn" aria-label="Testa o croce" title="Testa/Croce">
-<svg viewBox="0 0 24 24">
-<circle cx="12" cy="12" r="9"/>
-<path d="M15.5 8.5c-.7-.7-1.6-1-2.7-1-1.8 0-3 .9-3 2.2 0 3 6.4 1.4 6.4 4.4 0 1.3-1.2 2.3-3.1 2.3-1.2 0-2.3-.4-3.1-1.2M12 5.5v13"/>
-</svg>
+<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5c-.7-.7-1.6-1-2.7-1-1.8 0-3 .9-3 2.2 0 3 6.4 1.4 6.4 4.4 0 1.3-1.2 2.3-3.1 2.3-1.2 0-2.3-.4-3.1-1.2M12 5.5v13"/></svg>
 </button>
-
 </div>
-
 <button class="timer" id="timerBtn" aria-label="Imposta timer">
-<span class="clock">
-<span class="mm" id="mm">00</span>
-<span class="colon">:</span>
-<span class="ss" id="ss">00</span>
-</span>
+<span class="clock"><span class="mm" id="mm">00</span><span class="colon">:</span><span class="ss" id="ss">00</span></span>
 <small>TIMER</small>
 </button>
 </section>
 
-<!-- AVVERSARIO: a destra -->
 <section class="player">
 <h2 class="player-name">AVVERSARIO</h2>
 <button class="lp" id="lp1">8000</button>
 </section>
-
 </main>
 
 <script>
@@ -228,18 +331,75 @@ function updateLP(id,n){
  const old=Number($(id).textContent);
  n=Math.max(0,Math.min(999999,Math.floor(n)));
  if(n===old)return;
-
  $(id).textContent=n;
  $(id).classList.add('changed');
  setTimeout(()=>$(id).classList.remove('changed'),300);
-
  log.push({id,delta:n-old});
  save();
 }
 
+/* Reset centralizzato dei Life Points */
+function resetDuel(){
+ $('lp1').textContent='8000';
+ $('lp2').textContent='8000';
+
+ $('lp1').classList.remove('changed');
+ $('lp2').classList.remove('changed');
+
+ log=[];
+
+ /* Aggiorna anche eventuali editor aperti */
+ document.querySelectorAll('.editor').forEach(editor=>{
+  const current=editor.querySelector('.current');
+  const history=editor.querySelector('.history');
+
+  if(current){
+   current.textContent='8.000 LP';
+  }
+
+  if(history){
+   history.replaceChildren();
+
+   const empty=document.createElement('div');
+   empty.className='empty';
+   empty.textContent='Nessuna variazione registrata';
+   history.append(empty);
+  }
+ });
+
+ save();
+}
+
+/* Finestra personalizzata di conferma reset */
+function confirmReset(){
+ const {o,d}=modal('RESET DUELLO?','confirm-dialog');
+
+ const message=document.createElement('p');
+ message.className='confirm-message';
+ message.textContent='Entrambi i giocatori torneranno a 8000 LP e lo storico delle variazioni verrà cancellato. Timer e note resteranno invariati.';
+
+ const actions=document.createElement('div');
+ actions.className='actions';
+
+ const cancel=document.createElement('button');
+ cancel.className='action';
+ cancel.textContent='ANNULLA';
+ cancel.onclick=()=>o.remove();
+
+ const confirm=document.createElement('button');
+ confirm.className='action primary';
+ confirm.textContent='CONFERMA';
+ confirm.onclick=()=>{
+  resetDuel();
+  o.remove();
+ };
+
+ actions.append(cancel,confirm);
+ d.append(message,actions);
+}
+
 function showEditor(id){
  const name=id==='lp1'?'AVVERSARIO':'TU';
-
  const o=document.createElement('div');
  o.className='overlay';
 
@@ -248,7 +408,6 @@ function showEditor(id){
 
  const left=document.createElement('div');
  left.className='editor-left';
-
  const right=document.createElement('div');
  right.className='editor-right';
 
@@ -271,83 +430,38 @@ function showEditor(id){
 
  let amount='';
 
- function renderAmount(){
- display.textContent=amount||'0';
- }
+ function renderAmount(){display.textContent=amount||'0'}
 
- ['1','2','3','4','5','6','7','8','9','C','0','⌫'].forEach(k=>{
+ ['1','2','3','4','5','6','7','8','9','⌫','0','00'].forEach(k=>{
  const b=document.createElement('button');
  b.textContent=k;
-
- if(k==='C'||k==='⌫')b.className='special';
-
+ if(k==='⌫')b.className='special';
  b.onclick=()=>{
- if(k==='C')amount='';
- else if(k==='⌫')amount=amount.slice(0,-1);
- else if(amount.length<7)amount+=k;
-
+ if(k==='⌫')amount=amount.slice(0,-1);
+ else if(k==='00'){
+ if(amount.length===0)amount='00';
+ else if(amount.length<=5)amount+='00';
+ }else if(amount.length<7)amount+=k;
  renderAmount();
  };
-
  keys.append(b);
  });
 
  const adjust=document.createElement('div');
  adjust.className='adjust';
 
+ const clear=document.createElement('button');
  const minus=document.createElement('button');
  const plus=document.createElement('button');
 
+ clear.textContent='✕';
+ clear.className='clear special';
+ clear.setAttribute('aria-label','Cancella importo inserito');
  minus.textContent='−';
  plus.textContent='+';
  plus.className='plus';
 
- function renderHistory(){
- cur.textContent=Number($(id).textContent).toLocaleString('it-IT')+' LP';
- hist.replaceChildren();
-
- const entries=log.filter(x=>x.id===id);
-
- if(!entries.length){
- const e=document.createElement('div');
- e.className='empty';
- e.textContent='Nessuna variazione registrata';
- hist.append(e);
- return;
- }
-
- entries.forEach((x,i)=>{
- const e=document.createElement('div');
- e.className='entry';
-
- const n=document.createElement('span');
- const v=document.createElement('span');
-
- n.textContent=(i+1)+'.';
- v.textContent=(x.delta>0?'+':'−')+
- Math.abs(x.delta).toLocaleString('it-IT');
-
- e.append(n,v);
- hist.append(e);
- });
- }
-
- function apply(sign){
- const value=Number(amount);
- if(!value)return;
-
- updateLP(id,Number($(id).textContent)+sign*value);
-
- amount='';
- renderAmount();
- renderHistory();
- }
-
- minus.onclick=()=>apply(-1);
- plus.onclick=()=>apply(1);
-
- adjust.append(minus,plus);
- keypadArea.append(keys,adjust);
+ clear.onclick=()=>{amount='';renderAmount()};
 
  const histTitle=document.createElement('h3');
  histTitle.className='history-title';
@@ -356,133 +470,133 @@ function showEditor(id){
  const hist=document.createElement('div');
  hist.className='history';
 
+ function renderHistory(){
+ cur.textContent=Number($(id).textContent).toLocaleString('it-IT')+' LP';
+ hist.replaceChildren();
+ const entries=log.filter(x=>x.id===id);
+ if(!entries.length){
+ const e=document.createElement('div');
+ e.className='empty';
+ e.textContent='Nessuna variazione registrata';
+ hist.append(e);
+ return;
+ }
+ entries.forEach((x,i)=>{
+ const e=document.createElement('div');
+ e.className='entry';
+ const n=document.createElement('span');
+ const v=document.createElement('span');
+ n.textContent=(i+1)+'.';
+ v.textContent=(x.delta>0?'+':'−')+Math.abs(x.delta).toLocaleString('it-IT');
+ e.append(n,v);
+ hist.append(e);
+ });
+ }
+
+ function apply(sign){
+ const value=Number(amount);
+ if(!value)return;
+ updateLP(id,Number($(id).textContent)+sign*value);
+ amount='';
+ renderAmount();
+ renderHistory();
+ }
+
+ minus.onclick=()=>apply(-1);
+ plus.onclick=()=>apply(1);
+
+ adjust.append(clear,plus,minus);
+ keypadArea.append(keys,adjust);
  left.append(title,cur,display,keypadArea);
  right.append(histTitle,hist);
 
  const actions=document.createElement('div');
  actions.className='actions';
- actions.style.gridColumn='1/-1';
-
  const close=document.createElement('button');
  close.className='action';
  close.textContent='CHIUDI';
  close.onclick=()=>o.remove();
-
  actions.append(close);
+
  d.append(left,right,actions);
  o.append(d);
-
  document.body.append(o);
  o.onclick=e=>{if(e.target===o)o.remove()};
-
  renderHistory();
 }
 
 $('lp1').onclick=()=>showEditor('lp1');
 $('lp2').onclick=()=>showEditor('lp2');
 
+/* Modal */
 function modal(title,cls='dialog'){
  const o=document.createElement('div');
  o.className='overlay';
-
  const d=document.createElement('section');
  d.className='dialog '+cls;
-
  const h=document.createElement('h2');
  h.className='title';
  h.textContent=title;
-
  d.append(h);
  o.append(d);
  document.body.append(o);
-
  o.onclick=e=>{if(e.target===o)o.remove()};
-
  return{o,d};
 }
 
-$('reset').onclick=()=>{
- if(confirm('Azzerare il duello? I Life Points torneranno a 8000 e gli storici e le note saranno cancellati.')){
- $('lp1').textContent='8000';
- $('lp2').textContent='8000';
- log=[];
- notesText='';
- save();
- }
-};
+/* Reset con conferma personalizzata */
+$('reset').addEventListener('click',confirmReset);
 
 $('notesBtn').onclick=()=>{
  const {o,d}=modal('NOTE DEL DUELLO','notes');
-
  const area=document.createElement('textarea');
  area.placeholder='Scrivi qui le tue note...';
  area.value=notesText;
-
- area.oninput=()=>{
- notesText=area.value;
- save();
- };
-
+ area.oninput=()=>{notesText=area.value;save()};
  const actions=document.createElement('div');
  actions.className='actions';
-
  const close=document.createElement('button');
  close.className='action primary';
  close.textContent='CHIUDI';
  close.onclick=()=>o.remove();
-
  actions.append(close);
  d.append(area,actions);
 };
 
-/* Lancio animato di dado e moneta */
+/* Dado e moneta */
 function random(type){
- const {o,d}=modal(
- type==='coin'?'TESTA / CROCE':'DADO',
- 'random'
- );
-
+ const {o,d}=modal(type==='coin'?'TESTA / CROCE':'DADO','random');
  const r=document.createElement('div');
  r.className='result';
-
  const ac=document.createElement('div');
  ac.className='actions';
-
  const again=document.createElement('button');
  const close=document.createElement('button');
-
  again.className='action primary';
  again.textContent='RILANCIA';
-
  close.className='action';
  close.textContent='CHIUDI';
 
  function roll(){
  r.replaceChildren();
-
  if(type==='coin'){
  const c=document.createElement('span');
  c.className='coin';
  c.textContent=Math.random()<.5?'T':'C';
  r.append(c);
-
  void c.offsetWidth;
  c.classList.add('rolling');
-
  }else{
  const die=document.createElement('span');
  die.className='die';
  die.textContent=['⚀','⚁','⚂','⚃','⚄','⚅'][Math.floor(Math.random()*6)];
  r.append(die);
-
  void die.offsetWidth;
  die.classList.add('rolling');
  }
  }
-
  again.onclick=roll;
  close.onclick=()=>o.remove();
-
  ac.append(again,close);
  d.append(r,ac);
  roll();
@@ -498,30 +612,31 @@ function paintTimer(n){
  $('ss').textContent=String(n%60).padStart(2,'0');
 }
 
+function vibrateTimerEnd(){
+ if(typeof navigator.vibrate==='function'){
+ try{navigator.vibrate([250,100,250,100,400])}catch(e){}
+ }
+}
+
 function tick(){
  const n=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));
-
  timerLeft=n;
  paintTimer(n);
-
  if(!n){
  clearInterval(timerJob);
  timerJob=null;
  timerOn=false;
  timerEnd=null;
  save();
-
- if(navigator.vibrate)navigator.vibrate([180,80,180]);
+ vibrateTimerEnd();
  }
 }
 
 function startTimer(n){
  clearInterval(timerJob);
-
  timerLeft=n;
  timerEnd=Date.now()+n*1000;
  timerOn=true;
-
  tick();
  timerJob=setInterval(tick,250);
  save();
@@ -529,7 +644,6 @@ function startTimer(n){
 
 $('timerBtn').onclick=()=>{
  const {o,d}=modal('TIMER','timerdlg');
-
  let digits='';
 
  const display=document.createElement('div');
@@ -537,70 +651,50 @@ $('timerBtn').onclick=()=>{
 
  function render(){
  const value=digits.padStart(4,'0').slice(-4);
-
  display.replaceChildren();
-
  const m=document.createElement('span');
  const c=document.createElement('span');
  const s=document.createElement('span');
-
- m.className='tm';
- c.className='tc';
- s.className='ts';
-
+ m.className='tm';c.className='tc';s.className='ts';
  m.textContent=value.slice(0,2);
  c.textContent=':';
  s.textContent=value.slice(2,4);
-
  display.append(m,c,s);
  }
 
  const keys=document.createElement('div');
  keys.className='timer-keys';
-
  ['1','2','3','4','5','6','7','8','9','C','0','⌫'].forEach(k=>{
  const b=document.createElement('button');
  b.textContent=k;
-
  if(k==='C'||k==='⌫')b.className='special';
-
  b.onclick=()=>{
  if(k==='C')digits='';
  else if(k==='⌫')digits=digits.slice(0,-1);
  else if(digits.length<4)digits+=k;
-
  render();
  };
-
  keys.append(b);
  });
 
  const actions=document.createElement('div');
  actions.className='actions';
-
  const start=document.createElement('button');
  start.className='action primary';
  start.textContent='AVVIA';
-
  const close=document.createElement('button');
  close.className='action';
  close.textContent='CHIUDI';
 
  start.onclick=()=>{
  const value=digits.padStart(4,'0').slice(-4);
-
  const minutes=Number(value.slice(0,2));
  const seconds=Number(value.slice(2,4));
  const total=minutes*60+seconds;
-
- if(total>0){
- startTimer(total);
+ if(total>0)startTimer(total);
  o.remove();
- }
  };
-
  close.onclick=()=>o.remove();
-
  actions.append(start,close);
  d.append(display,keys,actions);
 
@@ -609,22 +703,17 @@ $('timerBtn').onclick=()=>{
  const s=String(timerLeft%60).padStart(2,'0');
  digits=m+s;
  }
-
  render();
 };
 
 /* Caricamento dati salvati */
 try{
  const x=JSON.parse(localStorage.getItem(KEY)||'null');
-
  if(x){
  if(x.lp1!==undefined)$('lp1').textContent=x.lp1;
  if(x.lp2!==undefined)$('lp2').textContent=x.lp2;
-
  if(Array.isArray(x.duelLog))log=x.duelLog;
-
  notesText=x.notesText||'';
-
  if(x.timerOn&&x.timerEnd>Date.now()){
  timerEnd=x.timerEnd;
  timerOn=true;
@@ -635,9 +724,7 @@ try{
  paintTimer(timerLeft);
  }
  }
-}catch(e){
- paintTimer(0);
-}
+}catch(e){paintTimer(0)}
 
 if(!timerOn)paintTimer(timerLeft);
 
