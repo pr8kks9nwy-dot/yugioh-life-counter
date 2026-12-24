@@ -28,10 +28,10 @@ button{
   transform 110ms ease,
   filter 110ms ease,
   box-shadow 110ms ease;
- will-change:transform;
 }
 
-button:active{
+button:active,
+button.is-pressed{
  transform:scale(.92);
  filter:brightness(.72);
  box-shadow:inset 0 0 0 2px #f5822a66;
@@ -324,6 +324,32 @@ button:active{
 const $=id=>document.getElementById(id);
 const KEY='duel-assistant-data';
 
+/* Feedback tattile-visivo universale */
+document.addEventListener('pointerdown',e=>{
+ const button=e.target.closest('button');
+ if(!button)return;
+ button.classList.add('is-pressed');
+});
+
+function releasePressedButtons(){
+ document.querySelectorAll('button.is-pressed').forEach(button=>{
+  button.classList.remove('is-pressed');
+ });
+}
+
+document.addEventListener('pointerup',releasePressedButtons);
+document.addEventListener('pointercancel',releasePressedButtons);
+window.addEventListener('blur',releasePressedButtons);
+
+document.addEventListener('pointerout',e=>{
+ const button=e.target.closest('button');
+ if(!button)return;
+
+ if(!button.contains(e.relatedTarget)){
+  button.classList.remove('is-pressed');
+ }
+});
+
 let log=[];
 let notesText='';
 let timerEnd=null;
@@ -366,7 +392,6 @@ function resetDuel(){
 
  log=[];
 
- /* Aggiorna anche eventuali editor aperti */
  document.querySelectorAll('.editor').forEach(editor=>{
   const current=editor.querySelector('.current');
   const history=editor.querySelector('.history');
