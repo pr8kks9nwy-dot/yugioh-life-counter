@@ -1,5 +1,5 @@
 
-const CACHE_NAME = 'duel-assistant-v19';
+const CACHE_NAME = 'duel-assistant-v20';
 const APP_FILES = ['./', './index.html'];
 
 self.addEventListener('install', event => {
